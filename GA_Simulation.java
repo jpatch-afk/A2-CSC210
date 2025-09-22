@@ -120,6 +120,9 @@ public class GA_Simulation {
     printGenInfo(roundNumber, bestFit, kthFit, worstFit, best);
   }
 
+  /**
+   * Runs the simulation of the population  
+   */
   public void run() {
     //Initialize population
     init(rng);
