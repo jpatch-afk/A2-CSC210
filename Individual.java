@@ -1,6 +1,9 @@
 import java.util.ArrayList;
 import java.util.Random;
 
+/**
+ * Individual class
+ */
 public class Individual {
 
     /**
@@ -27,7 +30,9 @@ public class Individual {
      * @param parent1 The first parent chromosome
      * @param parent2 The second parent chromosome
      * @param c_max The maximum chromosome size
-     * @param m The chances per round of mutation in each gene
+     * @param m chances per round of mutation in each gene
+     * @param num_letters number of letters available to choose from
+     * @param rng seed for the random number generator 
      */
     public Individual(Individual parent1, Individual parent2, int c_max, float m, int num_letters, Random rng) { 
         
@@ -137,6 +142,10 @@ public class Individual {
         return fitness;
     }
 
+    /**
+     * Main method
+     * @param args array of arguments
+     */
     public static void main(String[] args) {
         // This code will set a random seed when you're testing Individual (i.e., running it without GA_Simulation)
         Random rng = new Random(System.currentTimeMillis());

@@ -2,28 +2,36 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Random;
 
+/**
+ * Class that runs the Simulation 
+ */
 public class GA_Simulation {
 
   ArrayList<Individual> population;
+  
+  /**
+   * 
+   */
   public static Random rng;
-  private int n; //number of individuals in each generation
-  private int k; //number of winners in each generation 
-  private int r; //number of rounds for the simulation to run
-  private int roundNumber = 0; //starting round is 0 because we start at the beginning
-  private int c_0; //initial chromosome size
-  private int c_max; //maximum chromosome size 
-  private float m; //chance of mutation in each gene
-  private int g; //number of states possible per gene
+
+  private int n; 
+  private int k; 
+  private int r; 
+  private int roundNumber = 0; 
+  private int c_0; 
+  private int c_max; 
+  private float m; 
+  private int g; 
 
   /** 
   * Constructor that creates the simulation using the parameters outlined in the main method
-  * @param n
-  * @param k
-  * @param r
-  * @param c_0
-  * @param c_max
-  * @param m
-  * @param g
+  * @param n number of individuals in each generation
+  * @param k number of winners in each generation 
+  * @param r number of rounds for the simulation to run
+  * @param c_0 initial chromosome size
+  * @param c_max maximum chromosome size 
+  * @param m chance of mutation in each gene
+  * @param g number of states possible per gene
   */
   public GA_Simulation(int n, int k, int r, int c_0, int c_max, float m, int g) {
     this.population = new ArrayList<>(); 
@@ -88,7 +96,6 @@ public class GA_Simulation {
 
   /** Provided method that sorts population by fitness score, best first
    * @param pop: ArrayList of Individuals in the current generation
-   * @return: Nothing. ArrayList is sorted in place
    */
   public void rankPopulation(ArrayList<Individual> pop) {
     // sort population by fitness
@@ -141,6 +148,10 @@ public class GA_Simulation {
     }
   }
   
+  /**
+   * Main method; runs the simulation
+   * @param args array of arguments 
+   */
   public static void main(String[] args) {
 
     long seed = System.currentTimeMillis(); // default
